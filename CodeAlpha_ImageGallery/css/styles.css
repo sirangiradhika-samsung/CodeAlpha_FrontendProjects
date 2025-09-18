@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Grid Image Gallery</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <h1>Grid Image Gallery</h1>
+
+  <!-- Gallery Grid -->
+  <div class="gallery-grid">
+    <img class="gallery-item" src="images/1.jpg" alt="Image 1" data-index="0">
+    <img class="gallery-item" src="images/2.jpg" alt="Image 2" data-index="1">
+    <img class="gallery-item" src="images/3.jpg" alt="Image 3" data-index="2">
+    <img class="gallery-item" src="images/4.jpg" alt="Image 4" data-index="3">
+    <img class="gallery-item" src="images/5.jpg" alt="Image 5" data-index="4">
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="hidden">
+    <span id="close">×</span>
+    <button id="prev">❮</button>
+    <img id="lightImage" src="">
+    <button id="next">❯</button>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+const tracks = [
+  {title:'Song 1',src:'music/song1.mp3'},
+  {title:'Song 2',src:'music/song2.mp3'}
+];
+let i=0;
+const audio=document.getElementById('audio');
+audio.src=tracks[i].src;
+
+document.getElementById('play').onclick=()=> audio.paused?audio.play():audio.pause();
+document.getElementById('next').onclick=()=>{i=(i+1)%tracks.length;audio.src=tracks[i].src;audio.play();};
+document.getElementById('prev').onclick=()=>{i=(i-1+tracks.length)%tracks.length;audio.src=tracks[i].src;audio.play();};
+audio.ontimeupdate=()=>{
+  const p=Math.floor(audio.currentTime),d=Math.floor(audio.duration||0);
+  document.getElementById('progress').textContent=${Math.floor(p/60)}:${String(p%60).padStart(2,'0')} / ${Math.floor(d/60)}:${String(d%60).padStart(2,'0')};
+};
